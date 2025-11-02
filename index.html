@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      background-color: #fddddd;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 35px;
+      font-weight: bold;
+    }
+
+    form {
+      width: 600px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 95%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin-right: 8px;
+    }
+
+    textarea {
+      resize: none;
+      height: 70px;
+    }
+
+    .dob input {
+      width: 30%;
+      display: inline-block;
+    }
+
+    .mobile {
+      display: flex;
+      align-items: center;
+    }
+
+    .mobile input {
+      margin-left: 5px;
+      flex: 1;
+    }
+
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #ff8888;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff5555;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Student Registration Form</h1>
+
+  <form id="studentForm" onsubmit="return validateForm()">
+
+    <label>Roll no. :</label>
+    <input type="text" id="rollno" placeholder="Enter Roll Number" required>
+
+    <label>Student name :</label>
+    <input type="text" id="fname" placeholder="First Name" required> -
+    <input type="text" id="lname" placeholder="Last Name" required>
+
+    <label>Father's name :</label>
+    <input type="text" id="father" placeholder="Enter Father's Name" required>
+
+    <label>Date of birth :</label>
+    <div class="dob">
+      <input type="number" id="day" placeholder="Day" min="1" max="31" required>
+      <input type="number" id="month" placeholder="Month" min="1" max="12" required>
+      <input type="number" id="year" placeholder="Year" min="1980" max="2025" required>
+    </div>
+
+    <label>Mobile no. :</label>
+    <div class="mobile">
+      <span>+91</span>
+      <input type="text" id="mobile" maxlength="10" placeholder="Enter Mobile Number" required>
+    </div>
+
+    <label>Email id :</label>
+    <input type="email" id="email" placeholder="Enter Email ID" required>
+
+    <label>Password :</label>
+    <input type="password" id="password" placeholder="Enter Password" required>
+
+    <label>Gender :</label>
+    <input type="radio" name="gender" value="Male" required> Male
+    <input type="radio" name="gender" value="Female"> Female
+
+    <label>Department :</label>
+    <input type="checkbox" name="dept" value="CSE"> CSE
+    <input type="checkbox" name="dept" value="IT"> IT
+    <input type="checkbox" name="dept" value="ECE"> ECE
+    <input type="checkbox" name="dept" value="Civil"> Civil
+    <input type="checkbox" name="dept" value="Mech"> Mech
+
+    <label>Course :</label>
+    <select id="course" required>
+      <option value="">Select Current Course</option>
+      <option value="B.Tech">B.Tech</option>
+      <option value="M.Tech">M.Tech</option>
+      <option value="BCA">BCA</option>
+      <option value="MCA">MCA</option>
+      <option value="Diploma">Diploma</option>
+    </select>
+
+    <label>Student photo :</label>
+    <input type="file" id="photo" accept="image/*" required>
+
+    <label>City :</label>
+    <input type="text" id="city" placeholder="Enter City" required>
+
+    <label>Address :</label>
+    <textarea id="address" placeholder="Enter Address" required></textarea>
+
+    <button type="submit">Register</button>
+
+  </form>
+
+  <script>
+    function validateForm() {
+      let mobile = document.getElementById("mobile").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+
+      // Mobile validation
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return false;
+      }
+
+      // Password validation
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters long.");
+        return false;
+      }
+
+      // Email validation
+      if (!email.includes("@")) {
+        alert("Please enter a valid email address.");
+        return false;
+      }
+
+      alert("Registration Successful!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
